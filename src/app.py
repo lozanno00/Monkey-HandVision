@@ -1,5 +1,5 @@
-from gui import HandApp
 from PyQt5 import QtWidgets
+from gui import HandApp
 import sys
 
 def main():
@@ -7,7 +7,7 @@ def main():
     window = HandApp()
     window.show()
     window.start()
-    app_qt.exec_()
+    sys.exit(app_qt.exec_())
 
 if __name__ == "__main__":
     main()

@@ -19,7 +19,6 @@ IMAGE_MAP = {
 
 def ensure_assets():
     os.makedirs(ASSETS_DIR, exist_ok=True)
-    # generar placeholders si no existen
     for name in set(IMAGE_MAP.values()):
         path = os.path.join(ASSETS_DIR, name)
         if not os.path.exists(path):
@@ -30,7 +29,9 @@ def ensure_assets():
                 fnt = ImageFont.truetype("arial.ttf", 24)
             except:
                 fnt = ImageFont.load_default()
-            w, h = d.textsize(txt, font=fnt)
+            # Usar textbbox para calcular tamaño del texto
+            bbox = d.textbbox((0, 0), txt, font=fnt)
+            w, h = bbox[2] - bbox[0], bbox[3] - bbox[1]
             d.text(((200-w)/2, (200-h)/2), txt, font=fnt, fill=(255,255,255))
             img.save(path)
 
@@ -45,22 +46,18 @@ class HandApp(QtWidgets.QWidget):
         self.setWindowTitle("Monkey-HandVision")
         self.setGeometry(100, 100, width+220, height+40)
 
-        # Layouts
         hbox = QtWidgets.QHBoxLayout()
         vbox = QtWidgets.QVBoxLayout()
         self.setLayout(hbox)
 
-        # Video label
         self.video_label = QtWidgets.QLabel(self)
         self.video_label.setFixedSize(width, height)
         hbox.addWidget(self.video_label)
 
-        # Side image label
         self.side_img_lbl = QtWidgets.QLabel(self)
         self.side_img_lbl.setFixedSize(200, 200)
         vbox.addWidget(self.side_img_lbl)
 
-        # Status label
         self.status = QtWidgets.QLabel("Inicializando...", self)
         vbox.addWidget(self.status)
         hbox.addLayout(vbox)
@@ -120,8 +117,5 @@ class HandApp(QtWidgets.QWidget):
 
     def run(self):
         self.start()
-        app = QtWidgets.QApplication.instance()
-        if not app:
-            app = QtWidgets.QApplication([])
+        # QApplication ya está creado en app.py
         self.show()
-        app.exec_()
