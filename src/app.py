@@ -1,8 +1,13 @@
 from gui import HandApp
+from PyQt5 import QtWidgets
+import sys
 
 def main():
-    app = HandApp()
-    app.run()
+    app_qt = QtWidgets.QApplication(sys.argv)
+    window = HandApp()
+    window.show()
+    window.start()
+    app_qt.exec_()
 
 if __name__ == "__main__":
     main()
