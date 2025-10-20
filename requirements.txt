@@ -1,0 +1,4 @@
+opencv-python
+mediapipe
+Pillow
+PyQt5
