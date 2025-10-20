@@ -1,7 +1,7 @@
 import os
 import cv2
 from PyQt5 import QtWidgets, QtGui, QtCore
-from PIL import Image, ImageQt
+from PIL import Image, ImageQt, ImageDraw, ImageFont
 from video_capture import VideoCapture
 from hand_detector import HandDetector
 from gestures import interpret_gesture
